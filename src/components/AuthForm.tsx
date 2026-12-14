@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from 'react'
+import { getAuthErrorMessage } from '../utils/authErrors'
 import { validateCredentials, type CredentialErrors } from '../utils/validation'
 
 interface AuthFormProps {
@@ -21,9 +22,8 @@ export function AuthForm({ mode, onSubmit, onGoogle }: AuthFormProps) {
     setSubmitting(true)
     try {
       await action()
-    } catch {
-      // Parte 3: traducir los códigos de Firebase a mensajes específicos
-      setSubmitError(isRegister ? 'No pudimos crear la cuenta' : 'No pudimos iniciar sesión')
+    } catch (error) {
+      setSubmitError(getAuthErrorMessage(error))
     } finally {
       setSubmitting(false)
     }

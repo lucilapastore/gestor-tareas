@@ -36,7 +36,7 @@ describe('AuthForm', () => {
     await user.type(screen.getByLabelText('Contraseña'), '123456')
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos iniciar sesión')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ocurrió un error')
   })
 
   it('permite entrar con Google', async () => {
