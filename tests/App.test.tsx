@@ -1,5 +1,6 @@
 import { act, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { MemoryRouter } from 'react-router'
 import App from '../src/App'
 import { AuthProvider } from '../src/features/auth/AuthProvider'
 import { subscribeToAuthChanges } from '../src/services/authService'
@@ -8,6 +9,9 @@ import type { AppUser } from '../src/types/auth'
 // Mock del servicio: los tests nunca llaman a Firebase
 vi.mock('../src/services/authService', () => ({
   subscribeToAuthChanges: vi.fn(),
+  loginWithEmail: vi.fn(),
+  loginWithGoogle: vi.fn(),
+  registerWithEmail: vi.fn(),
 }))
 
 const unsubscribe = vi.fn()
@@ -15,9 +19,11 @@ let emitUser: (user: AppUser | null) => void
 
 function renderApp() {
   return render(
-    <AuthProvider>
-      <App />
-    </AuthProvider>,
+    <MemoryRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </MemoryRouter>,
   )
 }
 
@@ -48,7 +54,7 @@ describe('sesión de usuario', () => {
 
     act(() => emitUser(null))
 
-    expect(screen.getByText('No hay una sesión iniciada')).toBeInTheDocument()
+    expect(screen.getByText(/No hay una sesión iniciada/)).toBeInTheDocument()
   })
 
   it('cancela la suscripción al desmontarse', () => {

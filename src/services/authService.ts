@@ -1,6 +1,11 @@
-import { onAuthStateChanged } from 'firebase/auth'
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+} from 'firebase/auth'
 import type { AppUser } from '../types/auth'
-import { auth } from './firebase'
+import { auth, googleProvider } from './firebase'
 
 /**
  * Avisa cada vez que cambia la sesión (patrón Observer).
@@ -18,4 +23,18 @@ export function subscribeToAuthChanges(onChange: (user: AppUser | null) => void)
         : null,
     )
   })
+}
+
+// Ninguna función devuelve el usuario: la sesión llega por subscribeToAuthChanges
+
+export async function registerWithEmail(email: string, password: string): Promise<void> {
+  await createUserWithEmailAndPassword(auth, email, password)
+}
+
+export async function loginWithEmail(email: string, password: string): Promise<void> {
+  await signInWithEmailAndPassword(auth, email, password)
+}
+
+export async function loginWithGoogle(): Promise<void> {
+  await signInWithPopup(auth, googleProvider)
 }
