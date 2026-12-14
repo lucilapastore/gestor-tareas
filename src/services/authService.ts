@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signOut,
 } from 'firebase/auth'
 import type { AppUser } from '../types/auth'
 import { auth, googleProvider } from './firebase'
@@ -16,10 +17,10 @@ export function subscribeToAuthChanges(onChange: (user: AppUser | null) => void)
     onChange(
       firebaseUser
         ? {
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            displayName: firebaseUser.displayName,
-          }
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          displayName: firebaseUser.displayName,
+        }
         : null,
     )
   })
@@ -37,4 +38,8 @@ export async function loginWithEmail(email: string, password: string): Promise<v
 
 export async function loginWithGoogle(): Promise<void> {
   await signInWithPopup(auth, googleProvider)
+}
+
+export async function logout(): Promise<void> {
+  await signOut(auth)
 }
