@@ -49,12 +49,12 @@ describe('sesión de usuario', () => {
     expect(screen.getByText('Sesión iniciada: ana@example.com')).toBeInTheDocument()
   })
 
-  it('indica cuando no hay sesión', () => {
+  it('redirige al login cuando no hay sesión', () => {
     renderApp()
 
     act(() => emitUser(null))
 
-    expect(screen.getByText(/No hay una sesión iniciada/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Iniciar sesión' })).toBeInTheDocument()
   })
 
   it('cancela la suscripción al desmontarse', () => {
